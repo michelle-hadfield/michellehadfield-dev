@@ -2,14 +2,14 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Home, User, Lightbulb, PenLine, Heart } from 'lucide-react'
+import {Home, User, Heart, PenLine, MountainSnow} from 'lucide-react'
 
 const navLinks = [
   { href: '/',                label: 'Home',       Icon: Home      },
   { href: '/about',           label: 'About',      Icon: User      },
-  { href: '/work-philosophy', label: 'Philosophy', Icon: Lightbulb },
+  { href: '/values', label: 'Values', Icon: Heart },
   { href: '/blog',            label: 'Blog',       Icon: PenLine   },
-  { href: '/personal',        label: 'Personal',   Icon: Heart     },
+  { href: '/personal',        label: 'Personal',   Icon: MountainSnow},
 ]
 
 export default function TopNav() {
@@ -17,7 +17,7 @@ export default function TopNav() {
 
   return (
     <nav
-      aria-label="Main navigation"
+      aria-label="Mobile navigation"
       className="md:hidden sticky top-0 z-40 flex items-stretch"
       style={{
         height: 60,

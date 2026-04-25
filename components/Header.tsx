@@ -3,7 +3,7 @@ import Link from 'next/link'
 export default function Header() {
   return (
     <header className="w-full px-6 py-4 flex items-center justify-between"
-      style={{ borderBottom: '1px solid rgba(57, 255, 20, 0.18)' }}
+      style={{ borderBottom: '2px solid rgba(57, 255, 20, 0.18)' }}
     >
       <Link
         href="/"
@@ -19,7 +19,7 @@ export default function Header() {
           {[
             { href: '/', label: 'Home' },
             { href: '/about', label: 'About Me' },
-            { href: '/work-philosophy', label: 'Work Philosophy' },
+            { href: '/values', label: 'Values' },
             { href: '/blog', label: 'Blog' },
             { href: '/personal', label: 'Personal Life' },
           ].map(({ href, label }) => (
