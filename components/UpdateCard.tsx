@@ -23,7 +23,7 @@ export default function UpdateCard({
           dateTime={date}
           className="font-mono text-xs text-neon-green"
         >
-          {date}
+          {new Date(date + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
         </time>
         <span className="text-text-secondary/50" aria-hidden="true">·</span>
         <span className="font-mono text-xs text-purple uppercase tracking-wider">
@@ -31,7 +31,7 @@ export default function UpdateCard({
         </span>
       </div>
 
-      <h2 className="text-white font-semibold text-lg leading-snug">{title}</h2>
+      <h3 className="text-white font-semibold text-lg leading-snug">{title}</h3>
 
       <p className="text-text-secondary text-sm leading-relaxed">{excerpt}</p>
 

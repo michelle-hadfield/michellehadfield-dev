@@ -1,21 +1,42 @@
 import type { Metadata } from 'next'
+import { getDictionary } from '@/lib/i18n'
+import SideBySidePhotos from '@/components/SideBySidePhotos'
 
-export const metadata: Metadata = {
-  title: 'About Me',
-  description:
-    'Learn more about Michelle Hadfield — engineer, leader, and perpetual learner.',
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getDictionary('about')
+  return {
+    title: t.meta.title,
+    description: t.meta.description,
+  }
 }
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const t = await getDictionary('about')
+
   return (
     <div className="max-w-3xl mx-auto px-6 py-16">
-      <header className="mb-12">
-        <p className="font-mono text-neon-green text-sm tracking-widest mb-3 uppercase">
-          About
-        </p>
-        <h1 className="font-mono text-4xl sm:text-5xl font-bold text-white text-glow-green leading-tight">
-          Hi, I&apos;m Michelle
-        </h1>
+      <header className="mb-12 flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-10">
+        <div className="flex-1 min-w-0">
+          <p className="font-mono text-neon-green text-sm tracking-widest mb-3 uppercase">
+            {t.eyebrow}
+          </p>
+          <h1 className="font-mono text-2xl sm:text-3xl font-bold text-white text-glow-green leading-tight">
+            {t.heading}
+          </h1>
+        </div>
+        <SideBySidePhotos
+          left={{
+            src: '/images/presentation.jpeg',
+            alt: 'Michelle Hadfield presenting',
+          }}
+          right={{
+            src: '/images/highline.jpeg',
+            alt: 'Michelle Hadfield outdoors',
+          }}
+          size="md"
+          className="mx-auto sm:mx-0"
+          priority
+        />
       </header>
 
       <div className="space-y-8">
@@ -24,22 +45,35 @@ export default function AboutPage() {
             id="intro-heading"
             className="font-mono text-xl font-semibold text-purple mb-4"
           >
-            Who I Am
+            {t.sections.whoIAm.heading}
           </h2>
           <div className="space-y-4 text-text-secondary leading-relaxed">
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-              eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-              ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-              aliquip ex ea commodo consequat.
-            </p>
-            <p>
-              Duis aute irure dolor in reprehenderit in voluptate velit esse
-              cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-              cupidatat non proident, sunt in culpa qui officia deserunt mollit
-              anim id est laborum.
-            </p>
+            {t.sections.whoIAm.paragraphs.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
           </div>
+        </section>
+
+        <section aria-labelledby="skills-heading">
+          <h2
+              id="skills-heading"
+              className="font-mono text-xl font-semibold text-purple mb-4"
+          >
+            {t.sections.skills.heading}
+          </h2>
+          <ul
+              className="grid grid-cols-2 sm:grid-cols-3 gap-3"
+              aria-label="Technical skills"
+          >
+            {t.sections.skills.items.map((skill) => (
+                <li
+                    key={skill}
+                    className="font-mono text-sm text-neon-green bg-neon-green/5 border border-neon-green/20 rounded-lg px-3 py-2 text-center"
+                >
+                  {skill}
+                </li>
+            ))}
+          </ul>
         </section>
 
         <section aria-labelledby="background-heading">
@@ -47,53 +81,22 @@ export default function AboutPage() {
             id="background-heading"
             className="font-mono text-xl font-semibold text-purple mb-4"
           >
-            Background
+            {t.sections.background.heading}
           </h2>
-          <div className="space-y-4 text-text-secondary leading-relaxed">
-            <p>
-              Curabitur pretium tincidunt lacus. Nulla gravida orci a odio, et
-              tempus feugiat. Nullam varius ante non sem ullamcorper interdum.
-              Sed lacinia, urna non tincidunt mattis, tortor neque adipiscing
-              diam, a cursus ipsum ante quis turpis.
-            </p>
-            <p>
-              Nulla facilisi. Ut fringilla. Suspendisse potenti. Nunc feugiat mi
-              a tellus consequat imperdiet. Vestibulum sapien. Proin quam.
-              Etiam ultrices. Suspendisse in justo eu magna luctus suscipit.
-            </p>
-          </div>
-        </section>
-
-        <section aria-labelledby="skills-heading">
-          <h2
-            id="skills-heading"
-            className="font-mono text-xl font-semibold text-purple mb-4"
-          >
-            Skills &amp; Tools
-          </h2>
-          <ul
-            className="grid grid-cols-2 sm:grid-cols-3 gap-3"
-            aria-label="Technical skills"
-          >
-            {[
-              'TypeScript',
-              'React / Next.js',
-              'Node.js',
-              'Python',
-              'AI / LLMs',
-              'PostgreSQL',
-              'AWS',
-              'Docker',
-              'System Design',
-            ].map((skill) => (
-              <li
-                key={skill}
-                className="font-mono text-sm text-neon-green bg-neon-green/5 border border-neon-green/20 rounded-lg px-3 py-2 text-center"
-              >
-                {skill}
-              </li>
+          <div className="space-y-8">
+            {t.sections.background.subsections.map((sub) => (
+              <div key={sub.label}>
+                <h3 className="font-mono text-sm font-semibold text-neon-green tracking-widest uppercase mb-3">
+                  {sub.label}
+                </h3>
+                <div className="space-y-4 text-text-secondary leading-relaxed">
+                  {sub.paragraphs.map((p, i) => (
+                    <p key={i}>{p}</p>
+                  ))}
+                </div>
+              </div>
             ))}
-          </ul>
+          </div>
         </section>
       </div>
     </div>

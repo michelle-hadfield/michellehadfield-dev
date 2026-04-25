@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "title": "Michelle Hadfield — Full Stack Engineer & AI Adoption Leader",
+    "description": "Portfolio and latest updates from Michelle Hadfield, Full Stack Software Engineer and AI Adoption Leader."
+  },
+  "hero": {
+    "eyebrow": "Hello, World!",
+    "heading": "Michelle\nHadfield",
+    "tagline": "Full Stack Software Engineer and AI Adoption Leader. I experiment with the latest AI innovations and responsibly ground the adoption of new technology by applying my 8+ years of Full Stack application development experience."
+  },
+  "updates": {
+    "heading": "Latest Blog Updates",
+    "items": [
+      {
+        "date": "2026-04-23",
+        "category": "Engineering",
+        "title": "Lorem ipsum dolor sit amet",
+        "excerpt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.",
+        "href": "/blog/hello-world"
+      }
+    ]
+  }
+}
