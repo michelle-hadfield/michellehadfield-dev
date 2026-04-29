@@ -11,8 +11,8 @@ export interface Project {
 export const projects: Project[] = [
   {
     logoSrc: '/images/nava-labs-logomark.svg',
-    logoAlt: 'Nava Caseworker Toolkit',
-    href: 'https://caseworker.navapbc.com/',
+    logoAlt: 'Nava Labs',
+    href: 'https://www.navapbc.com/labs',
     description: 'My most recent project is the [referral generator](https://www.navapbc.com/insights/ai-referral-generator-goodwill). My Nava Labs team partnered with Goodwill offices in Central Texas and Pennsylvania to prototype and evaluate a novel application of LLMs and RAG to assist case workers in directing clients to local support programs.',
     logoWhiteBg: true,
   },
