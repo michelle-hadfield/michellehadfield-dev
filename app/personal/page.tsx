@@ -30,7 +30,7 @@ export default async function PersonalPage() {
         </div>
         <SideBySidePhotos
           left={{
-            src: '/images/ai_paint.jpeg',
+            src: '/images/backpacking.jpeg',
             alt: 'An AI generate brushstroke portrait of Michelle Hadfield',
 
           }}
