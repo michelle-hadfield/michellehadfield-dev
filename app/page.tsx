@@ -61,7 +61,7 @@ export default async function HomePage() {
                 <UpdateCard
                   key={post.slug}
                   date={post.date}
-                  category={post.tags?.[0] ?? 'General'}
+                  tags={post.tags ?? ['General']}
                   title={post.title}
                   excerpt={post.excerpt}
                   href={`/blog/${post.slug}`}

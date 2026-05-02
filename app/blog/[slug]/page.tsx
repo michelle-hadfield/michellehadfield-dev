@@ -40,8 +40,8 @@ export default async function BlogPostPage({ params }: PageProps) {
     <div className="max-w-3xl mx-auto px-6 py-16">
       <header className="mb-10">
         <div className="flex flex-wrap items-center gap-3 mb-4">
-          <time dateTime={post.date} className="font-mono text-sm text-neon-green">
-            {post.date}
+          <time dateTime={post.date} className="font-mono text-lg font-bold text-neon-green">
+            {new Date(post.date + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
           </time>
           {post.tags?.map((tag) => (
             <span
