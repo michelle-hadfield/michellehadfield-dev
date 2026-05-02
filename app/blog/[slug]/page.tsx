@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { posts } from '@/content/blog/posts'
+import { getPosts } from '@/lib/blog'
 import GiscusComments from '@/components/GiscusComments'
 
 interface PageProps {
@@ -8,14 +8,14 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return posts.map((p) => ({ slug: p.slug }))
+  return getPosts().map((p) => ({ slug: p.slug }))
 }
 
 export const dynamicParams = false
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
-  const post = posts.find((p) => p.slug === slug)
+  const post = getPosts().find((p) => p.slug === slug)
   if (!post) return {}
   return {
     title: post.title,
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params
-  const post = posts.find((p) => p.slug === slug)
+  const post = getPosts().find((p) => p.slug === slug)
   if (!post) notFound()
 
   let PostContent: React.ComponentType

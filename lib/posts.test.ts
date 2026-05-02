@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { getLatestPosts } from './posts'
-import type { PostMeta } from '@/content/blog/posts'
+import type { PostMeta } from '@/lib/blog'
 
 const makePosts = (...dates: string[]): PostMeta[] =>
   dates.map((date, i) => ({

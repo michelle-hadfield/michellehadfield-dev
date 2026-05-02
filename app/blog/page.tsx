@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import BlogCard from '@/components/BlogCard'
-import { posts } from '@/content/blog/posts'
+import { getPosts } from '@/lib/blog'
 import { getDictionary } from '@/lib/i18n'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function BlogPage() {
   const t = await getDictionary('blog')
-  const sorted = [...posts].sort(
+  const sorted = [...getPosts()].sort(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
   )
 
@@ -24,11 +24,9 @@ export default async function BlogPage() {
           {t.eyebrow}
         </p>
         <h1 className="font-mono text-4xl sm:text-5xl font-bold text-white text-glow-green leading-tight">
-          {t.heading}  #TODO 😉
+          {t.heading}
         </h1>
       </header>
-
-      <div className="pb-4 justify-auto">⚠️  WORK IN PROGRESS - Check back in soon for routine blog posts  ⚠️</div> {/*TODO remove*/}
 
       {sorted.length === 0 ? (
         <p className="text-text-secondary font-mono">{t.emptyState}</p>

@@ -4,7 +4,7 @@ import UpdateCard from '@/components/UpdateCard'
 import ProjectCard from '@/components/ProjectCard'
 import { getDictionary } from '@/lib/i18n'
 import { projects } from '@/content/projects'
-import { posts } from '@/content/blog/posts'
+import { getPosts } from '@/lib/blog'
 import { getLatestPosts } from '@/lib/posts'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -47,18 +47,29 @@ export default async function HomePage() {
           {t.content.blog}
         </h2>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {getLatestPosts(posts, 6).map((post) => (
-            <UpdateCard
-              key={post.slug}
-              date={post.date}
-              category={post.tags?.[0] ?? 'General'}
-              title={post.title}
-              excerpt={post.excerpt}
-              href={`/blog/${post.slug}`}
-            />
-          ))}
-        </div>
+        {(() => {
+          const latest = getLatestPosts(getPosts(), 6)
+          const gridCols =
+            latest.length <= 2
+              ? ''
+              : latest.length <= 4
+                ? 'sm:grid-cols-2'
+                : 'sm:grid-cols-2 lg:grid-cols-3'
+          return (
+            <div className={`grid gap-6 ${gridCols}`}>
+              {latest.map((post) => (
+                <UpdateCard
+                  key={post.slug}
+                  date={post.date}
+                  category={post.tags?.[0] ?? 'General'}
+                  title={post.title}
+                  excerpt={post.excerpt}
+                  href={`/blog/${post.slug}`}
+                />
+              ))}
+            </div>
+          )
+        })()}
       </section>
 
     </div>

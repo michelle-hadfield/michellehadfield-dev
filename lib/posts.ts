@@ -1,4 +1,4 @@
-import type { PostMeta } from '@/content/blog/posts'
+import type { PostMeta } from '@/lib/blog'
 
 export function getLatestPosts(posts: PostMeta[], count: number): PostMeta[] {
   return [...posts]
