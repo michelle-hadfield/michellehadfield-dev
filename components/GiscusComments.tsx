@@ -43,8 +43,8 @@ export default function GiscusComments() {
         mapping="pathname"
         reactionsEnabled="1"
         emitMetadata="0"
-        inputPosition="top"
-        theme="dark_dimmed"
+        inputPosition="bottom"
+        theme="purple_dark"
         lang="en"
         loading="lazy"
       />
