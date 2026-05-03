@@ -20,7 +20,7 @@ export default async function HomePage() {
 
   return (
     <div className="max-w-4xl mx-auto px-6 py-16">
-      <Hero eyebrow={t.hero.eyebrow} tagline={t.hero.tagline} />
+      <Hero eyebrow={t.hero.eyebrow} subtitle={t.hero.subtitle} tagline={t.hero.tagline} />
 
       <section aria-labelledby="projects-heading" className="mb-8">
         <h2
