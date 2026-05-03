@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react'
 
 interface UpdateCardProps {
   date: string
-  category: string
+  tags: string[]
   title: string
   excerpt: string
   href: string
@@ -11,24 +11,28 @@ interface UpdateCardProps {
 
 export default function UpdateCard({
   date,
-  category,
+  tags,
   title,
   excerpt,
   href,
 }: UpdateCardProps) {
   return (
     <article className="card p-6 flex flex-col gap-3">
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 flex-wrap">
         <time
           dateTime={date}
           className="font-mono text-xs text-neon-green"
         >
           {new Date(date + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
         </time>
-        <span className="text-text-secondary/50" aria-hidden="true">·</span>
-        <span className="font-mono text-xs text-purple uppercase tracking-wider">
-          {category}
-        </span>
+        {tags.map((tag) => (
+          <span
+            key={tag}
+            className="font-mono text-xs text-purple bg-purple/10 border border-purple/25 px-2 py-0.5 rounded-full"
+          >
+            {tag}
+          </span>
+        ))}
       </div>
 
       <h3 className="text-white font-semibold text-lg leading-snug">{title}</h3>

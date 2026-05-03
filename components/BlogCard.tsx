@@ -15,9 +15,9 @@ export default function BlogCard({ slug, title, date, excerpt, tags }: BlogCardP
       <div className="flex flex-wrap items-center gap-3">
         <time
           dateTime={date}
-          className="font-mono text-xs text-neon-green"
+          className="font-mono text-base font-bold text-neon-green"
         >
-          {date}
+          {new Date(date + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
         </time>
         {tags?.map((tag) => (
           <span

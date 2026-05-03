@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { posts } from '@/content/blog/posts'
+import { getPosts } from '@/lib/blog'
 import GiscusComments from '@/components/GiscusComments'
 
 interface PageProps {
@@ -8,14 +8,14 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return posts.map((p) => ({ slug: p.slug }))
+  return getPosts().map((p) => ({ slug: p.slug }))
 }
 
 export const dynamicParams = false
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
-  const post = posts.find((p) => p.slug === slug)
+  const post = getPosts().find((p) => p.slug === slug)
   if (!post) return {}
   return {
     title: post.title,
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params
-  const post = posts.find((p) => p.slug === slug)
+  const post = getPosts().find((p) => p.slug === slug)
   if (!post) notFound()
 
   let PostContent: React.ComponentType
@@ -40,8 +40,8 @@ export default async function BlogPostPage({ params }: PageProps) {
     <div className="max-w-3xl mx-auto px-6 py-16">
       <header className="mb-10">
         <div className="flex flex-wrap items-center gap-3 mb-4">
-          <time dateTime={post.date} className="font-mono text-sm text-neon-green">
-            {post.date}
+          <time dateTime={post.date} className="font-mono text-lg font-bold text-neon-green">
+            {new Date(post.date + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
           </time>
           {post.tags?.map((tag) => (
             <span

@@ -6,7 +6,8 @@
   "hero": {
     "eyebrow": "Hello, World!",
     "heading": "Michelle\nHadfield",
-    "tagline": "Full Stack Software Engineer and AI Adoption Leader. I experiment with the latest AI innovations and bring grounded, responsible judgment to AI adoption backed by 8+ years of Full Stack application development experience."
+    "subtitle": "Full Stack Software Engineer & AI Adoption Leader.",
+    "tagline": "I experiment with the latest AI innovations and bring grounded, responsible judgment to AI adoption backed by 8+ years of Full Stack application development experience."
   },
   "content": {
     "projects": "Recent Projects",
